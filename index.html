@@ -18,6 +18,7 @@
         <nav>
             <a href="#home">Home</a>
             <a href="#market">Market</a>
+            <a href="#comparison">Compare</a>
             <a href="#converter">Converter</a>
             <a href="#history">History</a>
             <a href="#about">About</a>
@@ -53,10 +54,17 @@
                     <p>Latest available exchange rates.</p>
                 </div>
 
-                <span id="apiStatus" class="api-status">
-                    ● Connecting...
-                </span>
+                <div class="market-actions">
+                    <span id="apiStatus" class="api-status">
+                        ● Connecting...
+                    </span>
+
+                    <button id="refreshRatesButton" class="refresh-button">
+                        ↻ Refresh Rates
+                    </button>
+                </div>
             </div>
+
 
             <div class="market-grid">
 
@@ -86,9 +94,103 @@
 
             </div>
 
-            <p id="marketDate" class="market-date"></p>
+            <p id="marketDate" class="market-date">
+                Waiting for exchange rate data...
+            </p>
+
+
+            <!-- API INFORMATION PANEL -->
+            <div class="api-info-panel">
+
+                <div class="api-info-heading">
+                    <div>
+                        <span class="api-info-label">API INFORMATION</span>
+                        <h3>Connection Details</h3>
+                    </div>
+
+                    <span class="api-live-indicator">
+                        API Monitor
+                    </span>
+                </div>
+
+                <div class="api-info-grid">
+
+                    <div class="api-info-item">
+                        <span>Provider</span>
+                        <strong>Frankfurter API</strong>
+                    </div>
+
+                    <div class="api-info-item">
+                        <span>Request Endpoint</span>
+                        <strong>/v1/latest</strong>
+                    </div>
+
+                    <div class="api-info-item">
+                        <span>Last Successful Fetch</span>
+                        <strong id="apiLastChecked">Waiting...</strong>
+                    </div>
+
+                    <div class="api-info-item">
+                        <span>API Reference Date</span>
+                        <strong id="apiReferenceDate">Waiting...</strong>
+                    </div>
+
+                </div>
+
+                <div class="api-endpoint">
+                    <span>Data source</span>
+                    <a
+                        href="https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR,EUR,GBP"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View API response ↗
+                    </a>
+                </div>
+
+            </div>
+
         </section>
 
+
+
+        <!-- CURRENCY COMPARISON -->
+        <section id="comparison" class="section comparison-section">
+            <div class="comparison-heading">
+                <div>
+                    <h2>Currency Comparison</h2>
+                    <p>Compare the latest available rates against a base currency.</p>
+                </div>
+                <div class="comparison-controls">
+                    <label for="comparisonBase">Base currency</label>
+                    <select id="comparisonBase" aria-label="Choose comparison base currency">
+                        <option value="USD">USD - US Dollar</option>
+                    </select>
+                    <button id="refreshComparisonButton" class="refresh-button" type="button">↻ Refresh</button>
+                </div>
+            </div>
+
+            <div class="comparison-meta">
+                <span id="comparisonStatus" role="status">Waiting for rates...</span>
+                <span id="comparisonDate">Reference date: —</span>
+            </div>
+
+            <div class="comparison-table-wrap">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Currency</th>
+                            <th>Exchange rate</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonTableBody">
+                        <tr><td colspan="3" class="comparison-placeholder">Exchange rates will appear here.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="comparison-note">Rates are reference rates supplied by Frankfurter, not live trading prices.</p>
+        </section>
 
         <!-- CURRENCY CONVERTER -->
         <section id="converter" class="section">
@@ -106,23 +208,36 @@
                     placeholder="Enter amount"
                     min="0"
                     step="any"
+                    inputmode="decimal"
+                    autocomplete="off"
                 >
+
+                <div class="quick-amounts" aria-label="Quick amount presets">
+                    <span>Quick amounts</span>
+                    <div class="quick-amount-buttons">
+                        <button type="button" class="amount-preset" data-amount="100">100</button>
+                        <button type="button" class="amount-preset" data-amount="500">500</button>
+                        <button type="button" class="amount-preset" data-amount="1000">1,000</button>
+                        <button type="button" class="amount-preset" data-amount="5000">5,000</button>
+                    </div>
+                </div>
 
                 <div class="currency-row">
 
-                    <div>
-                        <label for="fromCurrency">From</label>
-                        <select id="fromCurrency"></select>
+                    <div class="currency-field">
+                        <label for="fromSearch">From</label>
+                        <input type="search" id="fromSearch" class="currency-search" placeholder="Search currency..." autocomplete="off">
+                        <select id="fromCurrency" aria-label="From currency"></select>
                     </div>
 
-                    <button
-                        id="swapButton"
-                        aria-label="Swap currencies"
-                    >⇄</button>
+                    <button id="swapButton" aria-label="Swap currencies">
+                        ⇄
+                    </button>
 
-                    <div>
-                        <label for="toCurrency">To</label>
-                        <select id="toCurrency"></select>
+                    <div class="currency-field">
+                        <label for="toSearch">To</label>
+                        <input type="search" id="toSearch" class="currency-search" placeholder="Search currency..." autocomplete="off">
+                        <select id="toCurrency" aria-label="To currency"></select>
                     </div>
 
                 </div>
@@ -136,6 +251,7 @@
                 </div>
 
             </div>
+
         </section>
 
 
@@ -182,6 +298,7 @@
             </p>
 
             <div class="about-details">
+
                 <div>
                     <strong>API</strong>
                     <span>Frankfurter</span>
@@ -196,6 +313,7 @@
                     <strong>Storage</strong>
                     <span>Browser LocalStorage</span>
                 </div>
+
             </div>
 
         </section>
