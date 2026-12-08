@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Currency Exchange API Client">
+    <title>Currency Exchange | Smart Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="logo">⇄ Currency<span>Exchange</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#market">Market</a>
+            <a href="#converter">Converter</a>
+            <a href="#history">History</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button id="themeToggle" aria-label="Switch theme">🌙</button>
+    </header>
+
+
+    <main id="home">
+
+        <!-- HERO -->
+        <section class="hero">
+            <span>SMART CURRENCY CONVERTER</span>
+
+            <h1>
+                Exchange currencies.<br>
+                <span>Without boundaries.</span>
+            </h1>
+
+            <p>
+                Convert currencies using exchange rates from the Frankfurter API.
+            </p>
+        </section>
+
+
+        <!-- MARKET OVERVIEW -->
+        <section id="market" class="section market-section">
+
+            <div class="market-heading">
+                <div>
+                    <h2>Market Overview</h2>
+                    <p>Latest available exchange rates.</p>
+                </div>
+
+                <span id="apiStatus" class="api-status">
+                    ● Connecting...
+                </span>
+            </div>
+
+            <div class="market-grid">
+
+                <div class="market-card">
+                    <span>USD / INR</span>
+                    <h3 id="rateUSDINR">Loading...</h3>
+                    <small>US Dollar → Indian Rupee</small>
+                </div>
+
+                <div class="market-card">
+                    <span>EUR / INR</span>
+                    <h3 id="rateEURINR">Loading...</h3>
+                    <small>Euro → Indian Rupee</small>
+                </div>
+
+                <div class="market-card">
+                    <span>GBP / INR</span>
+                    <h3 id="rateGBPINR">Loading...</h3>
+                    <small>British Pound → Indian Rupee</small>
+                </div>
+
+                <div class="market-card">
+                    <span>USD / EUR</span>
+                    <h3 id="rateUSDEUR">Loading...</h3>
+                    <small>US Dollar → Euro</small>
+                </div>
+
+            </div>
+
+            <p id="marketDate" class="market-date"></p>
+        </section>
+
+
+        <!-- CURRENCY CONVERTER -->
+        <section id="converter" class="section">
+
+            <h2>Currency Converter</h2>
+            <p>Choose currencies and enter an amount.</p>
+
+            <div class="converter-card">
+
+                <label for="amount">Amount</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0"
+                    step="any"
+                >
+
+                <div class="currency-row">
+
+                    <div>
+                        <label for="fromCurrency">From</label>
+                        <select id="fromCurrency"></select>
+                    </div>
+
+                    <button
+                        id="swapButton"
+                        aria-label="Swap currencies"
+                    >⇄</button>
+
+                    <div>
+                        <label for="toCurrency">To</label>
+                        <select id="toCurrency"></select>
+                    </div>
+
+                </div>
+
+                <button id="convertButton" class="convert-button">
+                    Convert Currency →
+                </button>
+
+                <div id="result" class="result-box" aria-live="polite">
+                    Your converted amount will appear here.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CONVERSION HISTORY -->
+        <section id="history" class="section">
+
+            <div class="history-heading">
+                <div>
+                    <h2>Conversion History</h2>
+                    <p>Your previous currency conversions.</p>
+                </div>
+
+                <button id="clearHistoryButton" class="clear-button">
+                    🗑 Clear History
+                </button>
+            </div>
+
+            <div class="history-summary">
+                <span>Total Transactions</span>
+                <strong id="historyCount">0</strong>
+            </div>
+
+            <div id="historyList" class="history-list">
+                <div class="empty-history">
+                    <span>⇄</span>
+                    <h3>No transactions yet</h3>
+                    <p>Your successful conversions will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about" class="section about-section">
+
+            <h2>About This Project</h2>
+
+            <p>
+                A Currency Exchange API Client developed as part of
+                Unix System Programming. It uses the Frankfurter API
+                to retrieve exchange rates, validate user inputs,
+                perform currency conversions and maintain conversion history.
+            </p>
+
+            <div class="about-details">
+                <div>
+                    <strong>API</strong>
+                    <span>Frankfurter</span>
+                </div>
+
+                <div>
+                    <strong>Frontend</strong>
+                    <span>HTML, CSS, JavaScript</span>
+                </div>
+
+                <div>
+                    <strong>Storage</strong>
+                    <span>Browser LocalStorage</span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Currency Exchange API Client | Unix System Programming 2026-27</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
